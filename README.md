@@ -1,5 +1,46 @@
 # Sidewalk Safety Monitoring
 
+## English — technical overview
+
+A Python/FastAPI portfolio demo of **stateful occupancy-event processing** in the context of sidewalk monitoring. The service accepts synthetic detection metadata, maintains runtime by camera, and creates a demo event when the upstream-observed duration exceeds a configured threshold.
+
+### What this demonstrates
+
+- Pydantic-validated detection messages, per-camera/track state and event deduplication.
+- Configurable duration thresholds and cooldown windows.
+- Frame-age health checks and an event history.
+- A synthetic SVG snapshot to illustrate the concept without using real surveillance footage.
+
+```mermaid
+flowchart LR
+    A[Synthetic detection data] --> B[FastAPI ingestion]
+    B --> C[Camera and track runtime]
+    C --> D[Threshold and cooldown rules]
+    D --> E[Synthetic event history]
+    C --> F[Runtime health]
+    B --> G[Demo SVG endpoint]
+```
+
+**Scope and limitations:** this demo does not run an image detector, identify individuals, evaluate polygon membership or connect to live cameras. ROI configuration is represented, while the supplied elapsed time comes from the simulated upstream detection worker. State is in memory. No real people, customer data or production footage are needed.
+
+### Try the demo
+
+After following the setup below, open [local API documentation](http://127.0.0.1:8013/docs) and run:
+
+```bash
+curl -X POST http://127.0.0.1:8013/api/demo/sidewalk-dwell
+curl http://127.0.0.1:8013/api/sidewalk/events
+curl http://127.0.0.1:8013/api/system/health
+```
+
+The [local synthetic snapshot](http://127.0.0.1:8013/api/demo/sidewalk-camera/snapshot.svg) contains no real imagery.
+
+Related: [Elevator analytics](https://github.com/Elineison/elevator-dwell-analytics) · [VMS health dashboard](https://github.com/Elineison/vms-ops-health-dashboard) · [Engineering portfolio](https://elineison.github.io/)
+
+---
+
+## Português — documentação técnica
+
 Módulo FastAPI que representa monitoramento de permanência em calçadas usando câmeras, ROI e tracks de pessoas dentro de uma operação VMS.
 
 ## O Que Significa VMS Aqui

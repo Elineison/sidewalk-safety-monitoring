@@ -99,3 +99,16 @@ http://127.0.0.1:8013/api/demo/sidewalk-camera/snapshot.svg
 ## Escopo Público
 
 Todos os dados são sintéticos. Não há imagens reais, gravações, IPs privados, credenciais, SDKs proprietários, nomes de clientes ou endpoints reais de alerta.
+
+## Engineering verification / Verificação técnica
+
+Run from the repository root in a Python 3.12 virtual environment (execute na raiz do repositório):
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```
+
+Tests use synthetic inputs and do not require production credentials, external camera feeds or model downloads. / Os testes utilizam entradas sintéticas, sem credenciais de produção, câmeras externas ou download de modelos.
+
+[Architecture decision record / Decisão de arquitetura (ADR)](docs/adr/0001-public-demo-boundaries.md)
